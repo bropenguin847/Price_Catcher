@@ -37,7 +37,7 @@ import gc
 import pandas as pd
 import fastparquet  # Dummy import for pipreqs
 
-DATA_URL = 'https://storage.data.gov.my/pricecatcher/pricecatcher_2026-01.parquet'
+DATA_URL = 'https://storage.data.gov.my/pricecatcher/pricecatcher_2026-12.parquet'
 LOOKUP_PREMISE_URL = 'https://storage.data.gov.my/pricecatcher/lookup_premise.parquet'
 LOOKUP_ITEM_URL = 'https://storage.data.gov.my/pricecatcher/lookup_item.parquet'
 
@@ -165,45 +165,36 @@ def grab_info(df_main, df_lookup, df_premise):
     }
 
 
-# if __name__ == '__main__':
-#     tracemalloc.start()
-#     best_guess = 1000.0
-#     df_main, df_lookup, df_premise = load_data()
+if __name__ == '__main__':
+    best_guess = 1000.0
+    df_main, df_lookup, df_premise = load_data()
 
-#     while True:
-#         item_info = grab_info(df_main, df_lookup, df_premise)
-#         ori_price = item_info['price']
+    while True:
+        item_info = grab_info(df_main, df_lookup, df_premise)
+        ori_price = item_info['price']
 
-#         guess_price = float(input("Guess the price: RM "))
-#         difference = calculate_delta(ori_price, guess_price)
-#         print("=====================================")
-#         price_is_right(game_mode=1, guessed=guess_price, actual=ori_price)  # Set to always Price is right mode
-#         print(f"You guessed   : RM {guess_price: .2f}")
-#         print(f"Correct price : RM {ori_price}")
-#         print(f"Difference    : RM {difference: .2f}")
+        guess_price = float(input("Guess the price: RM "))
+        difference = calculate_delta(ori_price, guess_price)
+        print("=====================================")
+        price_is_right(game_mode=1, guessed=guess_price, actual=ori_price)  # Set to always Price is right mode
+        print(f"You guessed   : RM {guess_price: .2f}")
+        print(f"Correct price : RM {ori_price}")
+        print(f"Difference    : RM {difference: .2f}")
         
-#         # Update best guess
-#         # if best_guess == None:
-#         #     best_guess = difference
-#         # elif difference < best_guess:
-#         #     best_guess = difference
-#         #     print(f"New Best! : RM {best_guess: .2f}")
-#         if difference < best_guess:
-#             best_guess = difference
-#             print(f"New Best! : RM {best_guess: .2f}")
-#         else:
-#             print(f"Best Guess  : RM {best_guess: .2f}")
+        # Update best guess
+        # if best_guess == None:
+        #     best_guess = difference
+        # elif difference < best_guess:
+        #     best_guess = difference
+        #     print(f"New Best! : RM {best_guess: .2f}")
+        if difference < best_guess:
+            best_guess = difference
+            print(f"New Best! : RM {best_guess: .2f}")
+        else:
+            print(f"Best Guess  : RM {best_guess: .2f}")
 
-#     # Game loop repeat, add while True:
-#         player = input("Do you want to play another round? (y/n): ")
-#         if player.lower() == 'n':
-#             print("Thanks for playing")
-#             break
-
-
-#         # df_main.info(memory_usage="deep")
-#         process = psutil.Process(os.getpid())
-#         print(f"RAM used: {process.memory_info().rss / 1024**2:.2f} MB")
-#         current, peak = tracemalloc.get_traced_memory()
-#         print(f"Current: {current / 1024**2:.2f} MB; Peak: {peak / 1024**2:.2f} MB")
-#     tracemalloc.stop()
+    # Game loop repeat, add while True:
+        player = input("Do you want to play another round? (y/n): ")
+        if player.lower() == 'n':
+            print("Thanks for playing")
+            break

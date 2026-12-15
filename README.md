@@ -5,7 +5,7 @@
 [![Python Version](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org)
 ![Flask](https://img.shields.io/badge/-flask-grey?logo=flask&logoColor=#3BABC3&style=flat)
 [![Platform](https://img.shields.io/badge/platform-render-blueviolet)](https://render.com)
-[![Flask](https://img.shields.io/badge/framework-flask-lightblue)](https://render.com)
+[![Flask Framework](https://img.shields.io/badge/framework-flask-lightblue)](https://www.geeksforgeeks.org/python/flask-tutorial/)
 [![Better Stack Badge](https://incidents.betterstack.com/status-badges/v2/monitor/2oi6a.svg)](https://incidents.betterstack.com/?utm_source=status_badge)
 
 <!-- ![Render](https://img.shields.io/badge/-render-blueviolet?logo=render&logoColor=black&style=flat) -->
